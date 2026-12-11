@@ -220,6 +220,8 @@ const okUrl=u=>/^https?:\/\/[^\s]+$/i.test(u||'');
 const okFile=f=>/^[\w.\- ()]+\.html?$/i.test(f||'');
 const esHtml=v=>/\.html?$/i.test(v||'');
 const VISTA=/claude|claudeusercontent/.test(location.hostname);
+const LOCAL=location.protocol==='file:';
+function fileUrl(p){const unc=/^\\\\/.test(p);const s=p.replace(/^\\+/,'').split('\\').filter(Boolean);return (unc?'file://':'file:///')+s.map((x,i)=>(!unc&&i===0&&/^[A-Za-z]:$/.test(x))?x:encodeURIComponent(x)).join('/');}
 const okPath=v=>/^(\\\\[^\\\/:*?"<>|]+\\|[A-Za-z]:\\)[^:*?"<>|]*$/.test(v||'');
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
 let apps, editing=false, editId=null, color=COLORS[0];
@@ -235,6 +237,7 @@ function svg(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 function card(a){
   let ft;
   if(a.u)ft='<span class="led">En línea</span><a class="open" href="'+esc(a.u)+'" target="_blank" rel="noopener">Abrir &#8599;</a>';
+  else if(a.p&&LOCAL)ft='<span class="led arc">'+(esHtml(a.p)?'Archivo de tu PC':'Carpeta de la red')+'</span><a class="open" href="'+esc(fileUrl(a.p))+'" target="_blank" rel="noopener">Abrir &#8599;</a><span class="ruta">'+esc(a.p)+'</span>';
   else if(a.p)ft='<span class="led arc">'+(esHtml(a.p)?'Archivo de tu PC':'Carpeta de la red')+'</span><button class="open" type="button" data-cp="'+esc(a.id)+'" style="border:0;cursor:pointer">Copiar ruta</button><span class="ruta">'+esc(a.p)+'</span>';
   else if(a.f&&!VISTA)ft='<span class="led arc">Tablero HTML</span><a class="open" href="tableros/'+encodeURIComponent(a.f)+'" target="_blank" rel="noopener">Abrir &#8599;</a>';
   else if(a.f)ft='<span class="led arc">Se abre desde tu GitHub</span>';
@@ -325,6 +328,7 @@ $('goF').addEventListener('submit',e=>{
   e.preventDefault();const raw=$('goU').value;if(!raw.trim())return $('goU').focus();
   const v=normaliza(raw);
   if(okUrl(v)){window.open(v,'_blank','noopener');return;}
+  if(okPath(v)&&LOCAL){window.open(fileUrl(v),'_blank','noopener');return;}
   if(okPath(v)){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(esHtml(v)?'Ruta copiada: pegala en la barra de direcciones del navegador':'Ruta copiada: pegala en la barra del Explorador de Windows')).catch(()=>toast('El navegador no deja abrir archivos de la PC desde una página: copiá la ruta y pegala en la barra de direcciones'));return;}
   window.open('https://www.google.com/search?q='+encodeURIComponent(raw.trim()),'_blank','noopener');
 });
