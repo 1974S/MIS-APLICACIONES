@@ -135,8 +135,9 @@ form textarea{min-height:70px;resize:vertical}
 <section class="clima" id="clima" aria-label="Estado del clima"><p class="clnota">Cargando el clima…</p></section>
 
 <form class="go" id="goF" autocomplete="off">
-  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><input id="goU" spellcheck="false" placeholder="Pegá un enlace o escribí qué buscar en Google" aria-label="Enlace o búsqueda"></div>
-  <button class="btn red" type="submit">Abrir</button>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="goU" type="search" spellcheck="false" placeholder="Escribí una dirección o lo que quieras buscar" aria-label="Dirección o búsqueda"></div>
+  <button class="btn red" type="submit" id="goG">Google</button>
+  <button class="btn" type="button" id="goB">Bing (Edge)</button>
   <button class="btn" type="button" id="goS">Guardar en el tablero</button>
 </form>
 
@@ -324,14 +325,16 @@ function normaliza(v){
   if(!okUrl(v)&&!okPath(v)&&/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))v='https://'+v;
   return v;
 }
-$('goF').addEventListener('submit',e=>{
-  e.preventDefault();const raw=$('goU').value;if(!raw.trim())return $('goU').focus();
+function busca(motor){
+  const raw=$('goU').value;if(!raw.trim())return $('goU').focus();
   const v=normaliza(raw);
   if(okUrl(v)){window.open(v,'_blank','noopener');return;}
   if(okPath(v)&&LOCAL){window.open(fileUrl(v),'_blank','noopener');return;}
   if(okPath(v)){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(esHtml(v)?'Ruta copiada: pegala en la barra de direcciones del navegador':'Ruta copiada: pegala en la barra del Explorador de Windows')).catch(()=>toast('El navegador no deja abrir archivos de la PC desde una página: copiá la ruta y pegala en la barra de direcciones'));return;}
-  window.open('https://www.google.com/search?q='+encodeURIComponent(raw.trim()),'_blank','noopener');
-});
+  window.open((motor==='bing'?'https://www.bing.com/search?q=':'https://www.google.com/search?q=')+encodeURIComponent(raw.trim()),'_blank','noopener');
+}
+$('goF').addEventListener('submit',e=>{e.preventDefault();busca('google');});
+$('goB').onclick=()=>busca('bing');
 $('goS').onclick=()=>{
   const v=normaliza($('goU').value);
   if(!okUrl(v)&&!okPath(v)){toast('Pegá primero un enlace https:// o la ruta de un archivo o carpeta');$('goU').focus();return;}
