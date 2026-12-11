@@ -57,6 +57,9 @@ h1{font:800 clamp(32px,5.4vw,50px)/1.05 "Exo 2",sans-serif;margin:26px 0 6px;tex
 .cl .dt{font-size:12px;color:var(--mut)}
 .cl .dt b{color:var(--warn);font-weight:600}
 .clnota{grid-column:1/-1;font-size:12px;color:var(--mut);margin:-4px 0 0}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.go .search{flex:1 1 320px}
+.go input{flex:1;min-width:0;min-height:44px;background:transparent;border:0;color:var(--ink);font:15px Inter,sans-serif;outline:none}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px}
 .search input{flex:1;background:none;border:0;color:var(--ink);font:16px Inter,sans-serif;padding:12px 0;outline:none}
@@ -130,6 +133,12 @@ form textarea{min-height:70px;resize:vertical}
 <h1 id="saludo">Mis aplicaciones</h1>
 <p class="sub">Tocá un panel para abrir la aplicación o el tablero.</p>
 <section class="clima" id="clima" aria-label="Estado del clima"><p class="clnota">Cargando el clima…</p></section>
+
+<form class="go" id="goF" autocomplete="off">
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><input id="goU" spellcheck="false" placeholder="Pegá un enlace o escribí qué buscar en Google" aria-label="Enlace o búsqueda"></div>
+  <button class="btn red" type="submit">Abrir</button>
+  <button class="btn" type="button" id="goS">Guardar en el tablero</button>
+</form>
 
 <div class="bar">
   <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar aplicación" aria-label="Buscar aplicación"></div>
@@ -304,6 +313,28 @@ function clima(){
   .catch(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(CKEY))}catch(e){}
     if(d&&d.r)pintaClima(d,true);else{const b=$('clima');if(b)b.innerHTML='<p class="clnota">No se pudo cargar el clima en este momento.'+(VISTA?' En la vista previa de Claude no carga; en tu página publicada sí.':'')+'</p>';}});
 }
+
+/* ---- Barra para abrir enlaces ---- */
+function normaliza(v){
+  v=v.trim().replace(/^"(.*)"$/,'$1');
+  if(/^file:/i.test(v)){try{v=decodeURIComponent(v.replace(/^file:\/*/i,''));}catch(x){}v=/^[A-Za-z]:/.test(v)?v.replace(/\//g,'\\'):'\\\\'+v.replace(/\//g,'\\');}
+  if(!okUrl(v)&&!okPath(v)&&/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))v='https://'+v;
+  return v;
+}
+$('goF').addEventListener('submit',e=>{
+  e.preventDefault();const raw=$('goU').value;if(!raw.trim())return $('goU').focus();
+  const v=normaliza(raw);
+  if(okUrl(v)){window.open(v,'_blank','noopener');return;}
+  if(okPath(v)){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(esHtml(v)?'Ruta copiada: pegala en la barra de direcciones del navegador':'Ruta copiada: pegala en la barra del Explorador de Windows')).catch(()=>toast('El navegador no deja abrir archivos de la PC desde una página: copiá la ruta y pegala en la barra de direcciones'));return;}
+  window.open('https://www.google.com/search?q='+encodeURIComponent(raw.trim()),'_blank','noopener');
+});
+$('goS').onclick=()=>{
+  const v=normaliza($('goU').value);
+  if(!okUrl(v)&&!okPath(v)){toast('Pegá primero un enlace https:// o la ruta de un archivo o carpeta');$('goU').focus();return;}
+  openForm(null);$('fU').value=v;
+  try{$('fN').value=okUrl(v)?new URL(v).hostname.replace(/^www\./,''):v.split('\\').filter(Boolean).pop().replace(/\.html?$/i,'');}catch(x){}
+  $('fN').select();
+};
 apps=load(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
 $('q').addEventListener('input',render);
 let borrando=false;
