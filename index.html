@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis aplicaciones · Freddy</title>
+<meta name="claude:search" content="Página de inicio que reúne en un solo lugar los accesos a varias aplicaciones web de trabajo y personales. Cada aplicación se muestra como un panel grande con ícono, descripción y botón para abrirla, y la lista se puede editar, ampliar y buscar. Estilo oscuro azul marino con brillo cian, tipo tablero HUD, con un botón para pasar a modo día claro, instalable en celular y computadora como lanzador de aplicaciones.">
+<meta name="theme-color" content="#06122b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mis apps">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{if(localStorage.getItem("freddy_inicio_modo")==="dia")document.documentElement.dataset.modo="dia"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de control del taller, segura y rápida de usar
+   IDEA: consola de mando con un interruptor grande por cada aplicación
+   PICTURE: la grilla de paneles con ícono y luz de estado es la imagen
+   COLOUR and TYPE: azul marino profundo, cian con brillo, rojo Freddy; Exo 2 + Inter
+   LAYOUT: rótulo Freddy arriba, título y reloj, buscador, paneles en grilla, pie con edición */
+:root{color-scheme:dark;--bg:#06122b;--bg2:#0a1b3d;--panel:#0d2250;--line:#1d3d78;--cy:#22d3ee;--ink:#e6f1ff;--mut:#8fa8cf;--red:#cc0000;--ok:#34d399;--warn:#fbbf24;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--glow:#123a7a55;--grid:#22d3ee0a;--rotbg:#0a1a3acc;--c1:#10285c;--c2:#0b1d44;--edbg:#06122bcc;--onc:#04112a;--icmix:100%}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-modo=dia]{color-scheme:light;--bg:#e9f0f9;--bg2:#ffffff;--panel:#ffffff;--line:#c3d3ea;--cy:#0e7490;--ink:#0b1d42;--mut:#4a5f83;--glow:#7dd3fc40;--grid:#0b1d420a;--rotbg:#ffffffe6;--c1:#ffffff;--c2:#f1f6fd;--edbg:#ffffffe6;--icmix:62%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--glow),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 45%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.wrap{position:relative;max-width:1240px;margin:0 auto;padding:calc(18px + var(--st)) max(4vw,16px) calc(28px + var(--sb))}
+header{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+.rot{display:inline-flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--rotbg);border-radius:10px;padding:10px 12px}
+.rot b{font:800 13px "Exo 2",sans-serif;letter-spacing:.02em}
+.rot>span{font-size:12px;color:var(--mut)}
+.logo{display:flex;height:34px;border-radius:4px;overflow:hidden;width:max-content;margin:2px 0}
+.logo .f{background:var(--red);color:#fff;font:800 italic 22px/34px "Exo 2",sans-serif;padding:0 10px;letter-spacing:.04em}
+.logo .r span{font:inherit;color:inherit;display:block;white-space:nowrap}
+.logo .r{background:#2b2f36;color:#d7dbe2;font:700 8px/1.2 Inter,sans-serif;padding:2px 8px;display:flex;flex-direction:column;justify-content:center;letter-spacing:.06em}
+.rot i{font-size:12px;color:var(--cy)}
+.clock{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.modo{min-height:40px;font-size:13px}
+.modo svg{width:18px;height:18px}
+:root[data-modo=dia] .clock .t{text-shadow:none}
+:root[data-modo=dia] .card{box-shadow:0 2px 10px -4px #0b1d4226}
+.clock .t{font:700 clamp(28px,5vw,40px)/1 "Exo 2",sans-serif;color:var(--cy);text-shadow:0 0 18px #22d3ee88}
+.clock .d{font-size:13px;color:var(--mut);margin-top:4px}
+h1{font:800 clamp(32px,5.4vw,50px)/1.05 "Exo 2",sans-serif;margin:26px 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px}
+.clima{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 18px}
+.cl{background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.cl .em{grid-row:span 3;font-size:30px;line-height:1}
+.cl .lu{font:700 14px "Exo 2",sans-serif;color:var(--ink)}
+.cl .te{font:700 22px "Exo 2",sans-serif;color:var(--cy)}
+.cl .te small{font:500 13px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.cl .dt{font-size:12px;color:var(--mut)}
+.cl .dt b{color:var(--warn);font-weight:600}
+.clnota{grid-column:1/-1;font-size:12px;color:var(--mut);margin:-4px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:16px Inter,sans-serif;padding:12px 0;outline:none}
+.search:focus-within{border-color:var(--cy);box-shadow:0 0 0 3px #22d3ee33}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--cy)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.btn.on{background:#22d3ee22;border-color:var(--cy);color:var(--cy)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.grp{font:700 15px "Exo 2",sans-serif;color:var(--mut);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{--c:var(--cy);position:relative;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 10px 30px -10px var(--c)}
+.top{display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:color-mix(in srgb,var(--c) var(--icmix),#000);box-shadow:0 0 22px -6px var(--c)}
+.ic svg{width:32px;height:32px}
+.nm{font:700 19px/1.15 "Exo 2",sans-serif}
+.ds{color:var(--mut);font-size:14px;margin:0;flex:1}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.led{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);white-space:nowrap}
+.led::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.led.arc::before{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.ruta{flex-basis:100%;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.led.no::before{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.open{min-height:44px;padding:0 18px;border-radius:11px;background:var(--c);color:var(--onc);font:700 15px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.open:hover{filter:brightness(1.12)}
+.ed{position:absolute;top:10px;right:10px;display:none;gap:6px}
+.editing .ed,.borrando .ed{display:flex}
+.borrando .ed [data-e]{display:none}
+.borrando .top{padding-right:44px}
+.borrando .ed [data-x]{border-color:#fb7185;color:#fb7185}
+.editing .top{padding-right:78px}
+.ayuda{font-size:12px;color:var(--mut);margin:-6px 0 0}
+.ed button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--edbg);color:var(--ink);cursor:pointer;font-size:15px}
+.ed button:hover{border-color:var(--cy)}
+.add{border:1.5px dashed var(--line);background:transparent;color:var(--mut);min-height:150px;align-items:center;justify-content:center;cursor:pointer;font:600 15px Inter,sans-serif}
+.add:hover{color:var(--cy);border-color:var(--cy)}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+footer{margin-top:30px;color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--cy);border-radius:16px;padding:0;width:min(480px,94vw);box-shadow:0 0 40px -10px var(--cy)}
+dialog::backdrop{background:#020818cc}
+form{padding:20px;display:grid;gap:12px}
+form h2{font:700 22px "Exo 2",sans-serif;margin:0}
+label{display:grid;gap:5px;font-size:13px;color:var(--mut)}
+form input,form select,form textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:16px Inter,sans-serif;padding:11px 12px;width:100%}
+form textarea{min-height:70px;resize:vertical}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw button[aria-pressed=true]{border-color:#fff}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--warn);min-height:1em;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--sb));transform:translateX(-50%);background:var(--panel);border:1px solid var(--cy);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:600px){header{flex-direction:column;align-items:flex-start}.clock{text-align:left;align-items:flex-start}.nm{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.card,.toast{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<header>
+  <div class="rot">
+    <b>FREDDY EL TALLER S.R.L.</b>
+    <span>Área Operaciones y Capacitación</span>
+    <div class="logo" aria-label="Logo Freddy"><div class="f">FREDDY</div><div class="r"><span>REPUESTOS</span><span>ACCESORIOS</span><span>RENT A CAR</span></div></div>
+    <i>Tablero de aplicaciones</i>
+  </div>
+  <div class="clock"><div><div class="t" id="hora">--:--</div><div class="d" id="fecha"></div></div><button class="btn modo" id="bModo" type="button" aria-pressed="false"></button></div>
+</header>
+
+<h1 id="saludo">Mis aplicaciones</h1>
+<p class="sub">Tocá un panel para abrir la aplicación o el tablero.</p>
+<section class="clima" id="clima" aria-label="Estado del clima"><p class="clnota">Cargando el clima…</p></section>
+
+<div class="bar">
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar aplicación" aria-label="Buscar aplicación"></div>
+  <button class="btn red" id="bNew" type="button">+ Agregar</button>
+  <button class="btn" id="bDel" type="button" aria-pressed="false">Eliminar</button>
+  <button class="btn" id="bEdit" type="button" aria-pressed="false">Editar</button>
+</div>
+
+<div id="list"></div>
+
+<footer>
+  <span id="cuenta"></span>
+  <span class="row" id="tools" hidden>
+    <button class="btn" id="bCopy" type="button">Copiar lista</button>
+    <button class="btn" id="bPaste" type="button">Pegar lista</button>
+    <button class="btn" id="bReset" type="button">Volver a la lista original</button>
+  </span>
+</footer>
+</div>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h2 id="dT">Agregar aplicación</h2>
+  <label>Nombre<input id="fN" required maxlength="60"></label>
+  <label>Descripción<textarea id="fD" maxlength="160"></textarea></label>
+  <label>Dirección, archivo o carpeta<input id="fU" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://…  o  C:\…  o  \\servidor\…"></label>
+  <p class="ayuda">Pegá el link de la app (https://), la ruta de un archivo de tu PC (también sirve el file:/// que copiás del navegador) o la ruta de una carpeta de la red.</p>
+  <input type="hidden" id="fF"><input type="hidden" id="fP">
+  <label>Grupo<input id="fG" list="grupos" maxlength="40"><datalist id="grupos"></datalist></label>
+  <label>Ícono<select id="fI"></select></label>
+  <div><label style="margin-bottom:6px">Color</label><div class="sw" id="fC"></div></div>
+  <p class="msg" id="fM"></p>
+  <div class="row"><button class="btn" type="button" id="bCancel">Cancelar</button><button class="btn red" type="submit">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dlg2"><form id="frm2" method="dialog">
+  <h2 id="d2T">Lista</h2>
+  <p class="sub" id="d2S" style="margin:0"></p>
+  <textarea id="d2X" style="min-height:160px;font-size:13px"></textarea>
+  <p class="msg" id="d2M"></p>
+  <div class="row"><button class="btn" type="button" id="d2C">Cerrar</button><button class="btn red" type="submit" id="d2OK">Aceptar</button></div>
+</form></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='freddy_inicio_apps_v2';
+const COLORS=['#22d3ee','#34d399','#fbbf24','#fb7185','#60a5fa','#f97316','#a3e635','#cc0000','#e5e7eb'];
+const ICONS={
+  camioneta:['Camioneta / flota','<path d="M2 16V9a1 1 0 0 1 1-1h10v8M13 10h4l4 4v2h-8"/><circle cx="6.5" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/><path d="M2 16h2.5M8.5 16h6.5"/>'],
+  calendario:['Calendario / personal','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="9" cy="15" r="1.6"/><path d="M13 14h5M13 17h4"/>'],
+  indicador:['Indicadores / KPI','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="M4 10l6-6 6 9 5-5" opacity=".55"/>'],
+  familia:['Auto / familia','<path d="M3 15l2-5a2 2 0 0 1 2-1.3h10a2 2 0 0 1 2 1.3l2 5v3H3z"/><circle cx="7" cy="16.5" r="1.4"/><circle cx="17" cy="16.5" r="1.4"/><path d="M12 3.5l1.2 1.1L12 5.7l-1.2-1.1z"/>'],
+  herramienta:['Taller / herramienta','<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-3-3z"/>'],
+  documento:['Documento / informe','<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/>'],
+  tablero:['Tablero / gráficos','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-4 3 2 4-6"/>'],
+  escuela:['Escuela / capacitación','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>'],
+  app:['Aplicación general','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>']
+};
+const BASE=[
+  {id:'flota',n:'Flota Vicuña',d:'Turnos, plan PM, órdenes de trabajo, QR por unidad y dashboard de la flota Vicuña.',u:'https://1974s.github.io/FLOTA-VICUNA/',g:'Proyecto Vicuña',i:'camioneta',c:'#22d3ee'},
+  {id:'roster',n:'Roster Personal Vicuña',d:'Calendario de turnos por grupo, novedades, vacaciones y fichas del personal.',u:'https://1974s.github.io/roster-vicuna/',g:'Proyecto Vicuña',i:'calendario',c:'#34d399'},
+  {id:'prod',n:'Productividad Vicuña',d:'KPI de los supervisores Manzini, Quiroga y Ares, con informes por turno y por mes.',u:'https://1974s.github.io/PRODUCTIVIDAD---VICU-A/index.html',g:'Proyecto Vicuña',i:'indicador',c:'#fbbf24'},
+  {id:'livvic',n:'Livianos Vicuña v1.0',d:'Gestión de livianos del Proyecto Vicuña: equipos, sectores, turnos y contactos.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\APLICACIONES VICUÑA\\Livianos Vicuna v1.0.html',g:'Proyecto Vicuña',i:'camioneta',c:'#60a5fa'},
+  {id:'dashvic',n:'Dashboard Vicuña Julio 2026',d:'Tablero de control de la flota Vicuña, julio 2026.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Dashboard_Vicuna_Julio2026.html',g:'Proyecto Vicuña',i:'tablero',c:'#a3e635'},
+  {id:'livvel',n:'Livianos Veladero v4.1.4',d:'Gestión de livianos de Mina Veladero: equipos, turnos, contactos e informes.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Livianos_Veladero_v4.1.4.html',g:'Veladero y flota Toyota',i:'camioneta',c:'#f97316'},
+  {id:'dashmay',n:'Control de Flota Mayo',d:'Dashboard Freddy de control de flota, mayo 2026.',f:'dashboard-control-flota-mayo.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
+  {id:'dashjun',n:'Control de Flota Junio',d:'Dashboard de control de flota MAS, junio 2026.',f:'dashboard-control-flota-junio.html',g:'Veladero y flota Toyota',i:'tablero',c:'#34d399'},
+  {id:'dashnov',n:'Control de Flota Noviembre',d:'Dashboard de control de flota MAS, noviembre 2026 (presentación).',p:'C:\\Users\\El Taller\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\AJ2PH2AP\\Dashboard_Control_de_Flota_MAS_Noviembre_presentacion.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
+  {id:'toyota',n:'Tablero Toyota v16',d:'Tablero de control de mantenimiento de la flota Toyota.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\toyota_tablero_v16 (8).html',g:'Veladero y flota Toyota',i:'indicador',c:'#fb7185'},
+  {id:'coord',n:'Coordinación Contratos',d:'Carpeta compartida 03 Coordinación y Contratos, en el servidor de la oficina.',u:'',p:'\\\\192.168.10.21\\Compartido\\03 Coordinacion y Contratos',g:'Freddy El Taller',i:'documento',c:'#fbbf24'},
+  {id:'freddy',n:'Freddy Stock',d:'Control de stock y pedidos de repuestos de Vicuña: stock, pedido sugerido, ingresos y egresos.',u:'https://dasermoon-web.github.io/freddy-stock/',g:'Proyecto Vicuña',i:'herramienta',c:'#cc0000'},
+  {id:'escuela',n:'Talleres Escuela',d:'Tablero de gestión de capacitación de los Talleres Escuela Jáchal y Rodeo.',u:'https://capacitacionfreddy.netlify.app/index.html',g:'Freddy El Taller',i:'escuela',c:'#60a5fa'},
+  {id:'schvartz',n:'SCHVARTZ',d:'Unidades de la familia: kilómetros, reparaciones, gastos y QR de cada móvil.',u:'https://1974s.github.io/SCHVARTZ/',g:'Personal',i:'familia',c:'#fb7185'}
+];
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https?:\/\/[^\s]+$/i.test(u||'');
+const okFile=f=>/^[\w.\- ()]+\.html?$/i.test(f||'');
+const esHtml=v=>/\.html?$/i.test(v||'');
+const VISTA=/claude|claudeusercontent/.test(location.hostname);
+const okPath=v=>/^(\\\\[^\\\/:*?"<>|]+\\|[A-Za-z]:\\)[^:*?"<>|]*$/.test(v||'');
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+let apps, editing=false, editId=null, color=COLORS[0];
+function clean(a){return {id:String(a.id||('a'+Date.now()+Math.random().toString(36).slice(2,6))),n:String(a.n||'').slice(0,60),d:String(a.d||'').slice(0,160),u:okUrl(a.u)?String(a.u):'',f:okFile(a.f)?String(a.f):'',p:okPath(a.p)?String(a.p).slice(0,300):'',g:String(a.g||'Otras').slice(0,40),i:ICONS[a.i]?a.i:'app',c:okColor(a.c)?a.c:COLORS[0]};}
+function fill(l){l.forEach(a=>{const b=BASE.find(x=>x.id===a.id);if(b&&!a.u&&!a.f&&!a.p){if(b.u){a.u=b.u;if(a.id==='freddy'){a.n=b.n;a.d=b.d;a.g=b.g;}}if(b.p){a.p=b.p;a.d=b.d;}}else if(b&&b.p&&!a.p&&!a.u&&a.f){a.p=b.p;a.f='';}});return l;}
+function load(){
+  try{const r=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(r))return fill(r.map(clean).filter(a=>a.n));}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem('freddy_inicio_apps_v1'));if(Array.isArray(o)){const l=o.map(clean).filter(a=>a.n);BASE.forEach(b=>{if(!l.some(x=>x.id===b.id))l.push(clean(b));});return fill(l);}}catch(e){}
+  return BASE.map(clean);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(apps));}catch(e){toast('No se pudo guardar en este navegador');}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2200);}
+function svg(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[i][1]+'</svg>';}
+function card(a){
+  let ft;
+  if(a.u)ft='<span class="led">En línea</span><a class="open" href="'+esc(a.u)+'" target="_blank" rel="noopener">Abrir &#8599;</a>';
+  else if(a.p)ft='<span class="led arc">'+(esHtml(a.p)?'Archivo de tu PC':'Carpeta de la red')+'</span><button class="open" type="button" data-cp="'+esc(a.id)+'" style="border:0;cursor:pointer">Copiar ruta</button><span class="ruta">'+esc(a.p)+'</span>';
+  else if(a.f&&!VISTA)ft='<span class="led arc">Tablero HTML</span><a class="open" href="tableros/'+encodeURIComponent(a.f)+'" target="_blank" rel="noopener">Abrir &#8599;</a>';
+  else if(a.f)ft='<span class="led arc">Se abre desde tu GitHub</span>';
+  else ft='<span class="led no">Falta la dirección</span><button class="btn" type="button" data-e="'+esc(a.id)+'">Completar</button>';
+  return '<article class="card" style="--c:'+a.c+'">'+
+    '<div class="ed"><button type="button" data-e="'+esc(a.id)+'" aria-label="Editar '+esc(a.n)+'">&#9998;</button><button type="button" data-x="'+esc(a.id)+'" aria-label="Quitar '+esc(a.n)+'">&#10005;</button></div>'+
+    '<div class="top"><div class="ic">'+svg(a.i)+'</div><div class="nm">'+esc(a.n)+'</div></div>'+
+    '<p class="ds">'+esc(a.d)+'</p>'+
+    '<div class="ft">'+ft+'</div></article>';
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=apps.filter(a=>!q||(a.n+' '+a.d+' '+a.g).toLowerCase().includes(q));
+  const groups=[...new Set(list.map(a=>a.g))];
+  let h=groups.map(g=>'<div class="grp">'+esc(g)+'</div><div class="grid">'+list.filter(a=>a.g===g).map(card).join('')+'</div>').join('');
+  if(!list.length)h='<p class="empty">'+(q?'No hay aplicaciones que coincidan con la búsqueda.':'La lista está vacía.')+'</p>';
+  if(editing)h+='<div class="grid" style="margin-top:14px"><button class="card add" type="button" id="bAdd">+ Agregar aplicación</button></div>';
+  $('list').innerHTML=h;
+  const n=apps.length, f=apps.filter(a=>!a.u&&!a.f&&!a.p).length;
+  $('cuenta').textContent=n+(n===1?' aplicación':' aplicaciones')+(f?' · '+f+' sin dirección':'');
+  $('grupos').innerHTML=[...new Set(apps.map(a=>a.g))].map(g=>'<option value="'+esc(g)+'">').join('');
+}
+function openForm(id){
+  editId=id; const a=apps.find(x=>x.id===id)||{n:'',d:'',u:'',f:'',p:'',g:apps[0]?.g||'Proyecto Vicuña',i:'app',c:COLORS[apps.length%COLORS.length]};
+  $('dT').textContent=id?'Editar aplicación':'Agregar aplicación';
+  $('fN').value=a.n;$('fD').value=a.d;$('fU').value=a.u||a.p||'';$('fF').value=a.f||'';$('fP').value='';$('fG').value=a.g;$('fI').value=a.i;color=a.c;$('fM').textContent='';paintSw();
+  $('dlg').showModal();$('fN').focus();
+}
+function paintSw(){$('fC').innerHTML=COLORS.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" aria-label="Color '+c+'" aria-pressed="'+(c===color)+'"></button>').join('');}
+function tick(){
+  const d=new Date();
+  $('hora').textContent=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+  const f=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('fecha').textContent=f.charAt(0).toUpperCase()+f.slice(1);
+  const h=d.getHours();
+  $('saludo').textContent=(h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches')+', Eduardo';
+}
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+function setModo(dia,guardar){
+  const r=document.documentElement;
+  if(dia)r.dataset.modo='dia';else delete r.dataset.modo;
+  $('bModo').innerHTML=dia?MOON+'Modo noche':SUN+'Modo día';
+  $('bModo').setAttribute('aria-pressed',dia);
+  document.querySelector('meta[name=theme-color]').content=dia?'#e9f0f9':'#06122b';
+  if(guardar){try{localStorage.setItem('freddy_inicio_modo',dia?'dia':'noche');}catch(e){}}
+}
+setModo(document.documentElement.dataset.modo==='dia',false);
+$('bModo').onclick=()=>setModo(document.documentElement.dataset.modo!=='dia',true);
+$('fI').innerHTML=Object.keys(ICONS).map(k=>'<option value="'+k+'">'+ICONS[k][0]+'</option>').join('');
+
+/* ---- Clima (Open-Meteo, sin clave) ---- */
+const LUGARES=[
+  {n:'San Juan',la:-31.5375,lo:-68.5364},
+  {n:'Veladero',la:-29.37,lo:-69.95},
+  {n:'Vicuña',la:-28.43,lo:-69.55}
+];
+const WMO={0:['☀️','Despejado'],1:['🌤️','Mayormente despejado'],2:['⛅','Parcialmente nublado'],3:['☁️','Nublado'],45:['🌫️','Niebla'],48:['🌫️','Niebla con escarcha'],51:['🌦️','Llovizna leve'],53:['🌦️','Llovizna'],55:['🌧️','Llovizna intensa'],56:['🌧️','Llovizna helada'],57:['🌧️','Llovizna helada'],61:['🌧️','Lluvia leve'],63:['🌧️','Lluvia'],65:['🌧️','Lluvia intensa'],66:['🌧️','Lluvia helada'],67:['🌧️','Lluvia helada'],71:['🌨️','Nevada leve'],73:['🌨️','Nevada'],75:['❄️','Nevada intensa'],77:['🌨️','Granizo fino'],80:['🌦️','Chaparrones'],81:['🌧️','Chaparrones'],82:['⛈️','Chaparrones fuertes'],85:['🌨️','Chaparrones de nieve'],86:['❄️','Nevadas fuertes'],95:['⛈️','Tormenta'],96:['⛈️','Tormenta con granizo'],99:['⛈️','Tormenta con granizo']};
+const CKEY='freddy_inicio_clima';
+function pintaClima(d,viejo){
+  const box=$('clima');if(!box)return;
+  const arr=Array.isArray(d.r)?d.r:[d.r];
+  box.innerHTML=arr.map((x,i)=>{
+    const c=x.current||{},dy=x.daily||{},w=WMO[c.weather_code]||['🌡️','Sin dato'];
+    const v=Math.round(c.wind_speed_10m||0),ra=Math.round(c.wind_gusts_10m||0);
+    const viento=ra>=60?'<b>Ráfagas '+ra+' km/h</b>':'Viento '+v+' km/h'+(ra?' (ráf. '+ra+')':'');
+    return '<div class="cl"><span class="em" aria-hidden="true">'+w[0]+'</span><span class="lu">'+esc(LUGARES[i].n)+' · '+esc(w[1])+'</span>'+
+      '<span class="te">'+Math.round(c.temperature_2m)+'°<small>ST '+Math.round(c.apparent_temperature)+'° · '+Math.round((dy.temperature_2m_min||[0])[0])+'° / '+Math.round((dy.temperature_2m_max||[0])[0])+'°</small></span>'+
+      '<span class="dt">'+viento+'</span></div>';
+  }).join('')+'<p class="clnota">'+(viejo?'Sin conexión: último dato de las ':'Actualizado a las ')+new Date(d.t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+' · Open-Meteo</p>';
+}
+function clima(){
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+LUGARES.map(l=>l.la).join(',')+'&longitude='+LUGARES.map(l=>l.lo).join(',')+
+    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FSan_Juan&forecast_days=1';
+  fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{const d={t:Date.now(),r};try{localStorage.setItem(CKEY,JSON.stringify(d))}catch(e){}pintaClima(d,false)})
+  .catch(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(CKEY))}catch(e){}
+    if(d&&d.r)pintaClima(d,true);else{const b=$('clima');if(b)b.innerHTML='<p class="clnota">No se pudo cargar el clima en este momento.'+(VISTA?' En la vista previa de Claude no carga; en tu página publicada sí.':'')+'</p>';}});
+}
+apps=load(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
+$('q').addEventListener('input',render);
+let borrando=false;
+function modoBorrar(on,quiet){borrando=on;$('wrap').classList.toggle('borrando',on);$('bDel').classList.toggle('on',on);$('bDel').setAttribute('aria-pressed',on);$('bDel').textContent=on?'Listo':'Eliminar';if(on&&!quiet)toast('Tocá la cruz del panel que quieras eliminar');}
+$('bNew').onclick=()=>openForm(null);
+$('bDel').onclick=()=>{if(editing)$('bEdit').click();modoBorrar(!borrando);};
+$('bEdit').onclick=()=>{if(borrando)modoBorrar(false);editing=!editing;$('wrap').classList.toggle('editing',editing);$('bEdit').classList.toggle('on',editing);$('bEdit').setAttribute('aria-pressed',editing);$('bEdit').textContent=editing?'Listo':'Editar';$('tools').hidden=!editing;render();};
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='bAdd')return openForm(null);
+  if(b.dataset.cp){
+    const a=apps.find(x=>x.id===b.dataset.cp);if(!a)return;
+    (navigator.clipboard?navigator.clipboard.writeText(a.p):Promise.reject()).then(()=>toast(esHtml(a.p)?'Ruta copiada: pegala en la barra de direcciones del navegador':'Ruta copiada: pegala en la barra del Explorador de Windows')).catch(()=>toast('No se pudo copiar: seleccioná la ruta de abajo'));
+    return;
+  }
+  if(b.dataset.e)return openForm(b.dataset.e);
+  if(b.dataset.x){
+    const a=apps.find(x=>x.id===b.dataset.x);if(!a)return;
+    if(b.dataset.sure){apps=apps.filter(x=>x.id!==a.id);save();if(borrando)modoBorrar(false,true);render();toast('Se quitó '+a.n);}
+    else{b.dataset.sure='1';b.textContent='?';b.setAttribute('aria-label','Tocá de nuevo para quitar '+a.n);toast('Tocá de nuevo la cruz para quitar '+a.n);setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML='&#10005;';}},3000);}
+  }
+});
+document.addEventListener('click',e=>{document.querySelectorAll('[data-sure]').forEach(b=>{if(b!==e.target.closest('button')){delete b.dataset.sure;b.innerHTML='&#10005;';}});},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&borrando&&!document.querySelector('dialog[open]'))modoBorrar(false);});
+$('fC').addEventListener('click',e=>{const b=e.target.closest('button');if(b){color=b.dataset.c;paintSw();}});
+$('bCancel').onclick=()=>$('dlg').close();
+$('frm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('fN').value.trim();let v=$('fU').value.trim().replace(/^"(.*)"$/,'$1'),u='',pa='',fl=$('fF').value.trim();
+  if(!n){$('fM').textContent='Poné un nombre.';return;}
+  if(/^file:/i.test(v)){try{v=decodeURIComponent(v.replace(/^file:\/*/i,''));}catch(x){}v=/^[A-Za-z]:/.test(v)?v.replace(/\//g,'\\'):'\\\\'+v.replace(/\//g,'\\');}
+  if(v){fl='';if(okUrl(v))u=v;else if(okPath(v))pa=v;else{$('fM').textContent='No reconozco esa dirección. Tiene que empezar con https://, con una letra de disco como C:\\ o con \\\\servidor';return;}}
+  const a=clean({id:editId||undefined,n,d:$('fD').value.trim(),u,f:fl,p:pa,g:$('fG').value.trim()||'Otras',i:$('fI').value,c:color});
+  if(editId)apps=apps.map(x=>x.id===editId?a:x);else apps.push(a);
+  save();render();$('dlg').close();toast('Guardado');
+});
+let mode='';
+function openList(m){
+  mode=m;$('d2M').textContent='';
+  if(m==='copy'){$('d2T').textContent='Copiar lista';$('d2S').textContent='Copiá este texto para pasar tu lista a otro celular o computadora.';$('d2X').value=JSON.stringify(apps,null,1);$('d2OK').textContent='Copiar';}
+  else{$('d2T').textContent='Pegar lista';$('d2S').textContent='Pegá acá el texto que copiaste desde otro dispositivo. Reemplaza la lista actual.';$('d2X').value='';$('d2OK').textContent='Reemplazar lista';}
+  $('dlg2').showModal();
+}
+$('bCopy').onclick=()=>openList('copy');
+$('bPaste').onclick=()=>openList('paste');
+$('d2C').onclick=()=>$('dlg2').close();
+$('frm2').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(mode==='copy'){
+    const t=$('d2X').value;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{toast('Lista copiada');$('dlg2').close();}).catch(()=>{$('d2X').select();$('d2M').textContent='No se pudo copiar solo: el texto quedó seleccionado para que lo copies.';});
+  }else{
+    try{const r=JSON.parse($('d2X').value);if(!Array.isArray(r))throw 0;const l=r.map(clean).filter(a=>a.n);if(!l.length)throw 0;apps=l;save();render();$('dlg2').close();toast('Lista reemplazada');}
+    catch(err){$('d2M').textContent='Ese texto no es una lista válida.';}
+  }
+});
+$('bReset').onclick=e=>{
+  const b=e.currentTarget;
+  if(b.dataset.sure){apps=BASE.map(clean);save();render();toast('Se restauró la lista original');delete b.dataset.sure;b.textContent='Volver a la lista original';}
+  else{b.dataset.sure='1';b.textContent='Tocá de nuevo para confirmar';setTimeout(()=>{delete b.dataset.sure;b.textContent='Volver a la lista original';},3000);}
+};
+if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
