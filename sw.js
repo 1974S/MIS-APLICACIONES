@@ -1,5 +1,5 @@
-// Mis aplicaciones · Freddy — service worker (inicio-v19)
-const CACHE='inicio-v19';
+// Mis aplicaciones · Freddy — service worker (inicio-v22)
+const CACHE='inicio-v22';
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
