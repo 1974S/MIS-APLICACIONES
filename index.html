@@ -48,6 +48,15 @@ header{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-cont
 .clock .d{font-size:13px;color:var(--mut);margin-top:4px}
 h1{font:800 clamp(32px,5.4vw,50px)/1.05 "Exo 2",sans-serif;margin:26px 0 6px;text-wrap:balance}
 .sub{color:var(--mut);margin:0 0 18px}
+.top2{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 20px}
+.top2 h1{margin-top:26px}
+#camBox{margin:0 0 18px;margin-left:auto}
+.camx{--c:var(--cy);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--c);border-radius:16px;padding:10px 12px;box-shadow:0 0 22px -10px var(--c)}
+.camx .ic{width:46px;height:46px}.camx .ic svg{width:26px;height:26px}
+.camx .nm{font-size:17px}.camx .sm{font-size:12px;color:var(--mut)}
+.camx .open{min-height:40px}
+.camx .btn{min-height:40px;padding:0 12px}
+@media(max-width:600px){#camBox{margin-left:0;width:100%}.camx{width:100%}}
 .agenda{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:12px;margin:0 0 18px}
 .agenda>div{background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--line);border-radius:14px;padding:14px}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -173,8 +182,11 @@ form textarea{min-height:70px;resize:vertical}
   <div class="clock"><div><div class="t" id="hora">--:--</div><div class="d" id="fecha"></div></div><button class="btn modo" id="bModo" type="button" aria-pressed="false"></button></div>
 </header>
 
-<h1 id="saludo">Mis aplicaciones</h1>
-<p class="sub">Tocá un panel para abrir la aplicación o el tablero.</p>
+<div class="top2">
+<div><h1 id="saludo">Mis aplicaciones</h1>
+<p class="sub">Tocá un panel para abrir la aplicación o el tablero.</p></div>
+<div id="camBox"></div>
+</div>
 <section class="clima" id="clima" aria-label="Estado del clima"><p class="clnota">Cargando el clima…</p></section>
 <section class="agenda" aria-label="Agenda">
   <div id="cal"></div>
@@ -240,6 +252,16 @@ form textarea{min-height:70px;resize:vertical}
   <div class="row"><button class="btn" type="button" id="eDel" hidden>Eliminar</button><button class="btn" type="button" id="eCan">Cancelar</button><button class="btn red" type="submit">Guardar</button></div>
 </form></dialog>
 
+<dialog id="dlg4"><form id="frm4" method="dialog">
+  <h2>Vincular cámaras</h2>
+  <label>ID o alias de AnyDesk<input id="adI" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Ej.: 123 456 789  o  nombre@ad"></label>
+  <p class="ayuda">Es el número que ves en AnyDesk de la computadora donde están las cámaras. Queda guardado solo en este navegador.</p>
+  <label>Ruta de SmartPSS en tu PC (opcional)<input id="spI" maxlength="300" autocomplete="off" spellcheck="false" placeholder="C:\Program Files\Smart Professional Surveillance System\SmartPSS\SmartPSS.exe"></label>
+  <p class="ayuda">Clic derecho en el acceso directo de SmartPSS, Propiedades, y copiá el campo Destino. Con eso el botón copia la ruta para pegarla en Win+R.</p>
+  <p class="msg" id="adM"></p>
+  <div class="row"><button class="btn" type="button" id="adC">Cancelar</button><button class="btn red" type="submit">Guardar</button></div>
+</form></dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -257,6 +279,7 @@ const ICONS={
   escuela:['Escuela / capacitación','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>'],
   correo:['Correo','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'],
   chat:['Mensajes / WhatsApp','<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 1.8.8"/>'],
+  camara:['Cámaras / vigilancia','<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>'],
   app:['Aplicación general','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>']
 };
 const BASE=[
@@ -268,6 +291,7 @@ const BASE=[
   {id:'livvic',n:'Livianos Vicuña v1.0',d:'Gestión de livianos del Proyecto Vicuña: equipos, sectores, turnos y contactos.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\APLICACIONES VICUÑA\\Livianos Vicuna v1.0.html',g:'Proyecto Vicuña',i:'camioneta',c:'#60a5fa'},
   {id:'dashvic',n:'Dashboard Vicuña Julio 2026',d:'Tablero de control de la flota Vicuña, julio 2026.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Dashboard_Vicuna_Julio2026.html',g:'Proyecto Vicuña',i:'tablero',c:'#a3e635'},
   {id:'livvel',n:'Livianos Veladero v4.1.4',d:'Gestión de livianos de Mina Veladero: equipos, turnos, contactos e informes.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Livianos_Veladero_v4.1.4.html',g:'Veladero y flota Toyota',i:'camioneta',c:'#f97316'},
+  {id:'camveladero',n:'Cámaras Veladero',d:'Cámaras de Mina Veladero: vista en vivo de los puntos de la operación.',u:'',g:'Veladero y flota Toyota',i:'camara',c:'#fb7185'},
   {id:'dashmay',n:'Control de Flota Mayo',d:'Dashboard Freddy de control de flota, mayo 2026.',f:'dashboard-control-flota-mayo.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
   {id:'dashjun',n:'Control de Flota Junio',d:'Dashboard de control de flota MAS, junio 2026.',f:'dashboard-control-flota-junio.html',g:'Veladero y flota Toyota',i:'tablero',c:'#34d399'},
   {id:'dashnov',n:'Control de Flota Noviembre',d:'Dashboard de control de flota MAS, noviembre 2026 (presentación).',p:'C:\\Users\\El Taller\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\AJ2PH2AP\\Dashboard_Control_de_Flota_MAS_Noviembre_presentacion.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
@@ -278,6 +302,13 @@ const BASE=[
   {id:'schvartz',n:'SCHVARTZ',d:'Unidades de la familia: kilómetros, reparaciones, gastos y QR de cada móvil.',u:'https://1974s.github.io/SCHVARTZ/',g:'Personal',i:'familia',c:'#fb7185'}
 ];
 const $=s=>document.getElementById(s);
+const ADK='freddy_inicio_anydesk';
+const okAd=v=>/^[\w.\-@]{3,60}$/.test(v||'');
+const SPK='freddy_inicio_smartpss';
+const SP_DEF='C:\\Program Files\\Smart Professional Surveillance System\\SmartPSS\\SmartPSS.exe';
+const AD_CAM='1807654722';
+function spGet(){try{const v=localStorage.getItem(SPK);return /^[A-Za-z]:\\[^:*?"<>|]*$/.test(v||'')?v:SP_DEF;}catch(e){return SP_DEF;}}
+function adGet(){try{const v=localStorage.getItem(ADK);return okAd(v)?v:AD_CAM;}catch(e){return AD_CAM;}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>/^https?:\/\/[^\s]+$/i.test(u||'');
 const okFile=f=>/^[\w.\- ()]+\.html?$/i.test(f||'');
@@ -315,9 +346,16 @@ function card(a){
     '<p class="ds">'+esc(a.d)+'</p>'+
     '<div class="ft">'+ft+'</div></article>';
 }
+function pintaCam(){
+  const b=$('camBox'),a={n:'Cámaras Veladero',c:'#fb7185',i:'camara'};
+  const id=adGet(),sp=spGet();let act;
+  act='<a class="open" href="smartpss:open" id="spGo">Abrir SmartPSS</a>'+(sp?'<button class="btn" type="button" data-ad="sp">Copiar ruta</button>':'')+'<a class="btn" href="anydesk:'+esc(id)+'" id="camGo">Abrir AnyDesk</a><button class="btn" type="button" data-ad="cp">Copiar ID</button><button class="btn" type="button" data-ad="ed" aria-label="Cambiar el ID de AnyDesk">&#9998;</button>';
+  b.innerHTML='<div class="camx" style="--c:'+a.c+'"><div class="ic"><img src="smartpss.png" alt="" width="38" height="38" style="border-radius:8px"></div><div><div class="nm">'+esc(a.n)+'</div><div class="sm">SmartPSS por AnyDesk · '+esc(id)+'</div></div>'+act+'</div>';
+}
 function render(){
   const q=$('q').value.trim().toLowerCase();
-  const list=apps.filter(a=>!q||(a.n+' '+a.d+' '+a.g).toLowerCase().includes(q));
+  pintaCam();
+  const list=apps.filter(a=>a.id!=='camveladero'&&(!q||(a.n+' '+a.d+' '+a.g).toLowerCase().includes(q)));
   const groups=[...new Set(list.map(a=>a.g))];
   let h=groups.map(g=>'<div class="grp">'+esc(g)+'</div><div class="grid">'+list.filter(a=>a.g===g).map(card).join('')+'</div>').join('');
   if(!list.length)h='<p class="empty">'+(q?'No hay aplicaciones que coincidan con la búsqueda.':'La lista está vacía.')+'</p>';
@@ -410,6 +448,16 @@ $('goS').onclick=()=>{
 };
 apps=load(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
 $('q').addEventListener('input',render);
+$('camBox').addEventListener('click',e=>{
+  if(e.target.closest('#spGo')){toast('Abriendo SmartPSS… si no pasa nada, falta activar el atajo en Windows: usá Copiar ruta');return;}
+  if(e.target.closest('#camGo')){toast('Abriendo AnyDesk… si no abre, tocá Copiar ID y pegalo en AnyDesk');return;}
+  const b=e.target.closest('button[data-ad]');if(!b)return;
+  if(b.dataset.ad==='sp'){const p=spGet();(navigator.clipboard?navigator.clipboard.writeText('"'+p+'"'):Promise.reject()).then(()=>toast('Ruta copiada: apretá Win+R, pegala y Enter')).catch(()=>toast('No se pudo copiar: la ruta es '+p));return;}
+  if(b.dataset.ad==='cp'){const id=adGet();(navigator.clipboard?navigator.clipboard.writeText(id):Promise.reject()).then(()=>toast('ID copiado: pegalo en AnyDesk')).catch(()=>toast('No se pudo copiar: el ID es '+id));return;}
+  $('adI').value=adGet();$('spI').value=spGet();$('adM').textContent='';$('dlg4').showModal();$('adI').focus();
+});
+$('adC').onclick=()=>$('dlg4').close();
+$('frm4').addEventListener('submit',e=>{e.preventDefault();const v=$('adI').value.trim().replace(/\s+/g,'');if(!okAd(v)){$('adM').textContent='Escribí el ID de AnyDesk (números) o el alias, tipo nombre@ad';return;}const sv=$('spI').value.trim().replace(/^"(.*)"$/,'$1');if(sv&&!okPath(sv)){$('adM').textContent='La ruta de SmartPSS tiene que empezar con la letra del disco, por ejemplo C: y seguir con las carpetas';return;}try{localStorage.setItem(ADK,v);if(sv)localStorage.setItem(SPK,sv);else localStorage.removeItem(SPK);}catch(x){toast('No se pudo guardar en este navegador');}$('dlg4').close();pintaCam();toast('Guardado');});
 let borrando=false;
 function modoBorrar(on,quiet){borrando=on;$('wrap').classList.toggle('borrando',on);$('bDel').classList.toggle('on',on);$('bDel').setAttribute('aria-pressed',on);$('bDel').textContent=on?'Listo':'Eliminar';if(on&&!quiet)toast('Tocá la cruz del panel que quieras eliminar');}
 $('bNew').onclick=()=>openForm(null);
