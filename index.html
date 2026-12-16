@@ -50,13 +50,13 @@ h1{font:800 clamp(32px,5.4vw,50px)/1.05 "Exo 2",sans-serif;margin:26px 0 6px;tex
 .sub{color:var(--mut);margin:0 0 18px}
 .top2{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 20px}
 .top2 h1{margin-top:26px}
-#camBox{margin:0 0 18px;margin-left:auto}
-.camx{--c:var(--cy);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--c);border-radius:16px;padding:10px 12px;box-shadow:0 0 22px -10px var(--c)}
-.camx .ic{width:46px;height:46px}.camx .ic svg{width:26px;height:26px}
-.camx .nm{font-size:17px}.camx .sm{font-size:12px;color:var(--mut)}
-.camx .open{min-height:40px}
-.camx .btn{min-height:40px;padding:0 12px}
-@media(max-width:600px){#camBox{margin-left:0;width:100%}.camx{width:100%}}
+.mv{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:22px 0 18px}
+.mv article{background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:16px 18px}
+.mv h2{font:800 18px "Exo 2",sans-serif;color:var(--cy);margin:0 0 6px}
+.mv ul{margin:0;padding-left:20px;color:var(--ink);font-size:15px;line-height:1.55}
+.mv p{margin:0;color:var(--ink);font-size:15px;line-height:1.55}
+@media(max-width:1000px){.mv{grid-template-columns:1fr}}
+
 .agenda{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:12px;margin:0 0 18px}
 .agenda>div{background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--line);border-radius:14px;padding:14px}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -168,6 +168,19 @@ form textarea{min-height:70px;resize:vertical}
 .toast.show{opacity:1}
 @media(max-width:600px){header{flex-direction:column;align-items:flex-start}.clock{text-align:left;align-items:flex-start}.nm{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.card,.toast{transition:none}.card:hover{transform:none}}
+.aiB{position:fixed;right:16px;bottom:calc(16px + var(--sb));z-index:30;min-height:48px;padding:0 18px;border-radius:99px;border:1px solid var(--cy);background:var(--panel);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 0 22px -6px var(--cy)}
+.aiB:hover{background:var(--bg2)}
+.aiP{position:fixed;right:16px;bottom:calc(16px + var(--sb));z-index:40;width:min(400px,calc(100vw - 32px));height:min(580px,78vh);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--cy);border-radius:16px;box-shadow:0 0 40px -10px var(--cy);overflow:hidden}
+.aiB[hidden],.aiP[hidden]{display:none}
+.aiH{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font:700 16px "Exo 2",sans-serif}
+.aiH .btn{min-height:36px;padding:0 10px;font-size:13px}
+.aiL{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.aiM{max-width:92%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45}
+.aiM.u{align-self:flex-end;background:var(--panel);border:1px solid var(--line)}
+.aiM.a{align-self:flex-start;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--line)}
+.aiM a{color:var(--cy)}
+.aiF{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.aiF textarea{flex:1;min-height:44px;max-height:120px;resize:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:15px Inter,sans-serif;padding:10px}
 </style>
 </head>
 <body>
@@ -182,12 +195,12 @@ form textarea{min-height:70px;resize:vertical}
   <div class="clock"><div><div class="t" id="hora">--:--</div><div class="d" id="fecha"></div></div><button class="btn modo" id="bModo" type="button" aria-pressed="false"></button></div>
 </header>
 
-<div class="top2">
-<div><h1 id="saludo">Mis aplicaciones</h1>
-<p class="sub">Tocá un panel para abrir la aplicación o el tablero.</p></div>
-<div id="camBox"></div>
-</div>
-<section class="clima" id="clima" aria-label="Estado del clima"><p class="clnota">Cargando el clima…</p></section>
+<section class="mv" aria-label="Misión y visión">
+  <article><h2>Nuestra Misión</h2><p>Satisfacer las necesidades y expectativas de los clientes, en servicio, puntualidad y efectividad, a través de la mejora continua de nuestro sistema de gestión, cumpliendo con los requerimientos legales y reglamentarios aplicables, y desarrollando al mismo tiempo nuestro factor humano.</p></article>
+  <article><h2>Nuestra Visión</h2><p>Ser una Organización reconocida, confiable y competitiva; asegurando relaciones a largo plazo con nuestros Clientes y la sustentabilidad en el futuro.</p></article>
+  <article><h2>Nuestros Valores</h2><ul><li>Compromiso con la seguridad</li><li>Transparencia en cada gestión</li><li>Cercanía con nuestros clientes</li><li>Flexibilidad y soluciones a medida</li></ul></article>
+</section>
+<section class="clima" id="clima" aria-label="Estado del clima"></section>
 <section class="agenda" aria-label="Agenda">
   <div id="cal"></div>
   <div><div class="dhead"><div><div class="dtit" id="agT">Hoy</div><div class="dsub" id="agS"></div></div><button class="btn red" type="button" id="agN">+ Evento</button></div><div id="agL"></div></div>
@@ -214,6 +227,8 @@ form textarea{min-height:70px;resize:vertical}
   <span class="row" id="tools" hidden>
     <button class="btn" id="bCopy" type="button">Copiar lista</button>
     <button class="btn" id="bPaste" type="button">Pegar lista</button>
+    <button class="btn" id="bACopy" type="button">Copiar agenda</button>
+    <button class="btn" id="bAPaste" type="button">Pegar agenda</button>
     <button class="btn" id="bReset" type="button">Volver a la lista original</button>
   </span>
 </footer>
@@ -252,15 +267,12 @@ form textarea{min-height:70px;resize:vertical}
   <div class="row"><button class="btn" type="button" id="eDel" hidden>Eliminar</button><button class="btn" type="button" id="eCan">Cancelar</button><button class="btn red" type="submit">Guardar</button></div>
 </form></dialog>
 
-<dialog id="dlg4"><form id="frm4" method="dialog">
-  <h2>Vincular cámaras</h2>
-  <label>ID o alias de AnyDesk<input id="adI" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Ej.: 123 456 789  o  nombre@ad"></label>
-  <p class="ayuda">Es el número que ves en AnyDesk de la computadora donde están las cámaras. Queda guardado solo en este navegador.</p>
-  <label>Ruta de SmartPSS en tu PC (opcional)<input id="spI" maxlength="300" autocomplete="off" spellcheck="false" placeholder="C:\Program Files\Smart Professional Surveillance System\SmartPSS\SmartPSS.exe"></label>
-  <p class="ayuda">Clic derecho en el acceso directo de SmartPSS, Propiedades, y copiá el campo Destino. Con eso el botón copia la ruta para pegarla en Win+R.</p>
-  <p class="msg" id="adM"></p>
-  <div class="row"><button class="btn" type="button" id="adC">Cancelar</button><button class="btn red" type="submit">Guardar</button></div>
-</form></dialog>
+<button class="aiB" id="aiB" type="button" hidden>Asistente IA</button>
+<section class="aiP" id="aiP" hidden aria-label="Asistente IA">
+  <div class="aiH"><span>Asistente</span><span><button class="btn" id="aiN" type="button">Nueva</button> <button class="btn" id="aiX" type="button" aria-label="Cerrar">&#10005;</button></span></div>
+  <div class="aiL" id="aiL" role="log" aria-live="polite"></div>
+  <form class="aiF" id="aiF"><textarea id="aiT" rows="2" placeholder="Preguntá o pedí algo. Ej.: agendá reunión el viernes a las 10" aria-label="Mensaje"></textarea><button class="btn red" type="submit">Enviar</button></form>
+</section>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -291,7 +303,7 @@ const BASE=[
   {id:'livvic',n:'Livianos Vicuña v1.0',d:'Gestión de livianos del Proyecto Vicuña: equipos, sectores, turnos y contactos.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\APLICACIONES VICUÑA\\Livianos Vicuna v1.0.html',g:'Proyecto Vicuña',i:'camioneta',c:'#60a5fa'},
   {id:'dashvic',n:'Dashboard Vicuña Julio 2026',d:'Tablero de control de la flota Vicuña, julio 2026.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Dashboard_Vicuna_Julio2026.html',g:'Proyecto Vicuña',i:'tablero',c:'#a3e635'},
   {id:'livvel',n:'Livianos Veladero v4.1.4',d:'Gestión de livianos de Mina Veladero: equipos, turnos, contactos e informes.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Livianos_Veladero_v4.1.4.html',g:'Veladero y flota Toyota',i:'camioneta',c:'#f97316'},
-  {id:'camveladero',n:'Cámaras Veladero',d:'Cámaras de Mina Veladero: vista en vivo de los puntos de la operación.',u:'',g:'Veladero y flota Toyota',i:'camara',c:'#fb7185'},
+  {id:'daser',n:'DASER Control de Flota MAS',d:'Control de flota MAS compartido por DASER. Se abre con tu sesión de Claude.',u:'https://claude.ai/artifact/JiWuDh5FQeCSmvtNCcPt1X',g:'Veladero y flota Toyota',i:'tablero',c:'#a3e635'},
   {id:'dashmay',n:'Control de Flota Mayo',d:'Dashboard Freddy de control de flota, mayo 2026.',f:'dashboard-control-flota-mayo.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
   {id:'dashjun',n:'Control de Flota Junio',d:'Dashboard de control de flota MAS, junio 2026.',f:'dashboard-control-flota-junio.html',g:'Veladero y flota Toyota',i:'tablero',c:'#34d399'},
   {id:'dashnov',n:'Control de Flota Noviembre',d:'Dashboard de control de flota MAS, noviembre 2026 (presentación).',p:'C:\\Users\\El Taller\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\AJ2PH2AP\\Dashboard_Control_de_Flota_MAS_Noviembre_presentacion.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
@@ -301,26 +313,19 @@ const BASE=[
   {id:'escuela',n:'Talleres Escuela',d:'Tablero de gestión de capacitación de los Talleres Escuela Jáchal y Rodeo.',u:'https://capacitacionfreddy.netlify.app/index.html',g:'Freddy El Taller',i:'escuela',c:'#60a5fa'},
   {id:'schvartz',n:'SCHVARTZ',d:'Unidades de la familia: kilómetros, reparaciones, gastos y QR de cada móvil.',u:'https://1974s.github.io/SCHVARTZ/',g:'Personal',i:'familia',c:'#fb7185'}
 ];
-const $=s=>document.getElementById(s);
-const ADK='freddy_inicio_anydesk';
-const okAd=v=>/^[\w.\-@]{3,60}$/.test(v||'');
-const SPK='freddy_inicio_smartpss';
-const SP_DEF='C:\\Program Files\\Smart Professional Surveillance System\\SmartPSS\\SmartPSS.exe';
-const AD_CAM='1807654722';
-function spGet(){try{const v=localStorage.getItem(SPK);return /^[A-Za-z]:\\[^:*?"<>|]*$/.test(v||'')?v:SP_DEF;}catch(e){return SP_DEF;}}
-function adGet(){try{const v=localStorage.getItem(ADK);return okAd(v)?v:AD_CAM;}catch(e){return AD_CAM;}}
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.getElementById(s);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>/^https?:\/\/[^\s]+$/i.test(u||'');
 const okFile=f=>/^[\w.\- ()]+\.html?$/i.test(f||'');
 const esHtml=v=>/\.html?$/i.test(v||'');
 const VISTA=/claude|claudeusercontent/.test(location.hostname);
 const LOCAL=location.protocol==='file:';
+function protoUrl(p){return 'freddyabrir:'+encodeURIComponent(p).replace(/'/g,'%27');}
 function fileUrl(p){const unc=/^\\\\/.test(p);const s=p.replace(/^\\+/,'').split('\\').filter(Boolean);return (unc?'file://':'file:///')+s.map((x,i)=>(!unc&&i===0&&/^[A-Za-z]:$/.test(x))?x:encodeURIComponent(x)).join('/');}
 const okPath=v=>/^(\\\\[^\\\/:*?"<>|]+\\|[A-Za-z]:\\)[^:*?"<>|]*$/.test(v||'');
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
 let apps, editing=false, editId=null, color=COLORS[0];
 function clean(a){return {id:String(a.id||('a'+Date.now()+Math.random().toString(36).slice(2,6))),n:String(a.n||'').slice(0,60),d:String(a.d||'').slice(0,160),u:okUrl(a.u)?String(a.u):'',f:okFile(a.f)?String(a.f):'',p:okPath(a.p)?String(a.p).slice(0,300):'',g:String(a.g||'Otras').slice(0,40),i:ICONS[a.i]?a.i:'app',c:okColor(a.c)?a.c:COLORS[0]};}
-function fill(l){l.forEach(a=>{const b=BASE.find(x=>x.id===a.id);if(b&&!a.u&&!a.f&&!a.p){if(b.u){a.u=b.u;if(a.id==='freddy'){a.n=b.n;a.d=b.d;a.g=b.g;}}if(b.p){a.p=b.p;a.d=b.d;}}else if(b&&b.p&&!a.p&&!a.u&&a.f){a.p=b.p;a.f='';}});return l;}
+function fill(l){l.forEach(a=>{const b=BASE.find(x=>x.id===a.id);if(b&&a.id==='flota'&&b.u)a.u=b.u;if(b&&!a.u&&!a.f&&!a.p){if(b.u){a.u=b.u;if(a.id==='freddy'){a.n=b.n;a.d=b.d;a.g=b.g;}}if(b.p){a.p=b.p;a.d=b.d;}}else if(b&&b.p&&!a.p&&!a.u&&a.f){a.p=b.p;a.f='';}});return l;}
 const VKEY='freddy_inicio_vistos';
 function nuevos(l){l=l.map(a=>((a.id==='gmail'&&/^https:\/\/mail\.google\.com/.test(a.u))||(a.id==='correo'&&/^https:\/\/outlook\.office\.com/.test(a.u)))?clean(BASE.find(b=>b.id==='correo')):a);let v;try{v=JSON.parse(localStorage.getItem(VKEY));}catch(e){}if(!Array.isArray(v))v=BASE.map(b=>b.id).filter(id=>!['gmail','correo','whatsapp','dashnov'].includes(id));const add=BASE.filter(b=>!v.includes(b.id)&&!l.some(x=>x.id===b.id)).map(clean);try{localStorage.setItem(VKEY,JSON.stringify(BASE.map(b=>b.id)));}catch(e){}const front=add.filter(a=>a.g==='Comunicación');return front.concat(l,add.filter(a=>a.g!=='Comunicación'));}
 function load(){
@@ -336,6 +341,7 @@ function card(a){
   if(a.u&&a.id==='correo')ft='<span class="led">En línea</span><span class="dosb"><a class="open alt" href="mailto:" title="Abre un mensaje nuevo en Outlook">Nuevo correo</a><a class="open" href="'+esc(a.u)+'" target="_blank" rel="noopener">Abrir &#8599;</a></span>';
   else if(a.u)ft='<span class="led">En línea</span><a class="open" href="'+esc(a.u)+'" target="_blank" rel="noopener">Abrir &#8599;</a>';
   else if(a.p&&LOCAL)ft='<span class="led arc">'+(esHtml(a.p)?'Archivo de tu PC':'Carpeta de la red')+'</span><a class="open" href="'+esc(fileUrl(a.p))+'" target="_blank" rel="noopener">Abrir &#8599;</a><span class="ruta">'+esc(a.p)+'</span>';
+  else if(a.p&&!VISTA)ft='<span class="led arc">'+(esHtml(a.p)?'Archivo de tu PC':'Carpeta de la red')+'</span><a class="open" href="'+esc(protoUrl(a.p))+'" title="Se abre con el atajo instalado en tu PC">Abrir &#8599;</a><span class="ruta">'+esc(a.p)+'</span>';
   else if(a.p)ft='<span class="led arc">'+(esHtml(a.p)?'Archivo de tu PC':'Carpeta de la red')+'</span><button class="open" type="button" data-cp="'+esc(a.id)+'" style="border:0;cursor:pointer">Copiar ruta</button><span class="ruta">'+esc(a.p)+'</span>';
   else if(a.f&&!VISTA)ft='<span class="led arc">Tablero HTML</span><a class="open" href="tableros/'+encodeURIComponent(a.f)+'" target="_blank" rel="noopener">Abrir &#8599;</a>';
   else if(a.f)ft='<span class="led arc">Se abre desde tu GitHub</span>';
@@ -346,15 +352,8 @@ function card(a){
     '<p class="ds">'+esc(a.d)+'</p>'+
     '<div class="ft">'+ft+'</div></article>';
 }
-function pintaCam(){
-  const b=$('camBox'),a={n:'Cámaras Veladero',c:'#fb7185',i:'camara'};
-  const id=adGet(),sp=spGet();let act;
-  act='<a class="open" href="smartpss:open" id="spGo">Abrir SmartPSS</a>'+(sp?'<button class="btn" type="button" data-ad="sp">Copiar ruta</button>':'')+'<a class="btn" href="anydesk:'+esc(id)+'" id="camGo">Abrir AnyDesk</a><button class="btn" type="button" data-ad="cp">Copiar ID</button><button class="btn" type="button" data-ad="ed" aria-label="Cambiar el ID de AnyDesk">&#9998;</button>';
-  b.innerHTML='<div class="camx" style="--c:'+a.c+'"><div class="ic"><img src="smartpss.png" alt="" width="38" height="38" style="border-radius:8px"></div><div><div class="nm">'+esc(a.n)+'</div><div class="sm">SmartPSS por AnyDesk · '+esc(id)+'</div></div>'+act+'</div>';
-}
 function render(){
   const q=$('q').value.trim().toLowerCase();
-  pintaCam();
   const list=apps.filter(a=>a.id!=='camveladero'&&(!q||(a.n+' '+a.d+' '+a.g).toLowerCase().includes(q)));
   const groups=[...new Set(list.map(a=>a.g))];
   let h=groups.map(g=>'<div class="grp">'+esc(g)+'</div><div class="grid">'+list.filter(a=>a.g===g).map(card).join('')+'</div>').join('');
@@ -378,7 +377,6 @@ function tick(){
   const f=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('fecha').textContent=f.charAt(0).toUpperCase()+f.slice(1);
   const h=d.getHours();
-  $('saludo').textContent=(h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches')+', Eduardo';
 }
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
@@ -419,7 +417,7 @@ function clima(){
     '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FSan_Juan&forecast_days=1';
   fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{const d={t:Date.now(),r};try{localStorage.setItem(CKEY,JSON.stringify(d))}catch(e){}pintaClima(d,false)})
   .catch(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(CKEY))}catch(e){}
-    if(d&&d.r)pintaClima(d,true);else{const b=$('clima');if(b)b.innerHTML='<p class="clnota">No se pudo cargar el clima en este momento.'+(VISTA?' En la vista previa de Claude no carga; en tu página publicada sí.':'')+'</p>';}});
+    if(d&&d.r)pintaClima(d,true);else{const b=$('clima');if(b)b.innerHTML='';}});
 }
 
 /* ---- Barra para abrir enlaces ---- */
@@ -446,18 +444,8 @@ $('goS').onclick=()=>{
   try{$('fN').value=okUrl(v)?new URL(v).hostname.replace(/^www\./,''):v.split('\\').filter(Boolean).pop().replace(/\.html?$/i,'');}catch(x){}
   $('fN').select();
 };
-apps=load(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
+apps=load().filter(a=>a.id!=='camveladero'); save(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
 $('q').addEventListener('input',render);
-$('camBox').addEventListener('click',e=>{
-  if(e.target.closest('#spGo')){toast('Abriendo SmartPSS… si no pasa nada, falta activar el atajo en Windows: usá Copiar ruta');return;}
-  if(e.target.closest('#camGo')){toast('Abriendo AnyDesk… si no abre, tocá Copiar ID y pegalo en AnyDesk');return;}
-  const b=e.target.closest('button[data-ad]');if(!b)return;
-  if(b.dataset.ad==='sp'){const p=spGet();(navigator.clipboard?navigator.clipboard.writeText('"'+p+'"'):Promise.reject()).then(()=>toast('Ruta copiada: apretá Win+R, pegala y Enter')).catch(()=>toast('No se pudo copiar: la ruta es '+p));return;}
-  if(b.dataset.ad==='cp'){const id=adGet();(navigator.clipboard?navigator.clipboard.writeText(id):Promise.reject()).then(()=>toast('ID copiado: pegalo en AnyDesk')).catch(()=>toast('No se pudo copiar: el ID es '+id));return;}
-  $('adI').value=adGet();$('spI').value=spGet();$('adM').textContent='';$('dlg4').showModal();$('adI').focus();
-});
-$('adC').onclick=()=>$('dlg4').close();
-$('frm4').addEventListener('submit',e=>{e.preventDefault();const v=$('adI').value.trim().replace(/\s+/g,'');if(!okAd(v)){$('adM').textContent='Escribí el ID de AnyDesk (números) o el alias, tipo nombre@ad';return;}const sv=$('spI').value.trim().replace(/^"(.*)"$/,'$1');if(sv&&!okPath(sv)){$('adM').textContent='La ruta de SmartPSS tiene que empezar con la letra del disco, por ejemplo C: y seguir con las carpetas';return;}try{localStorage.setItem(ADK,v);if(sv)localStorage.setItem(SPK,sv);else localStorage.removeItem(SPK);}catch(x){toast('No se pudo guardar en este navegador');}$('dlg4').close();pintaCam();toast('Guardado');});
 let borrando=false;
 function modoBorrar(on,quiet){borrando=on;$('wrap').classList.toggle('borrando',on);$('bDel').classList.toggle('on',on);$('bDel').setAttribute('aria-pressed',on);$('bDel').textContent=on?'Listo':'Eliminar';if(on&&!quiet)toast('Tocá la cruz del panel que quieras eliminar');}
 $('bNew').onclick=()=>openForm(null);
@@ -495,16 +483,21 @@ $('frm').addEventListener('submit',e=>{
 let mode='';
 function openList(m){
   mode=m;$('d2M').textContent='';
-  if(m==='copy'){$('d2T').textContent='Copiar lista';$('d2S').textContent='Copiá este texto para pasar tu lista a otro celular o computadora.';$('d2X').value=JSON.stringify(apps,null,1);$('d2OK').textContent='Copiar';}
+  if(m==='acopy'){$('d2T').textContent='Copiar agenda';$('d2S').textContent='Copiá este texto para pasar tu agenda a otro navegador, celular o computadora.';$('d2X').value=JSON.stringify(evs,null,1);$('d2OK').textContent='Copiar';}
+  else if(m==='apaste'){$('d2T').textContent='Pegar agenda';$('d2S').textContent='Pegá acá el texto de la agenda copiada en otro lado. Se suman a los eventos que ya tenés, sin borrarlos.';$('d2X').value='';$('d2OK').textContent='Agregar eventos';}
+  else if(m==='copy'){$('d2T').textContent='Copiar lista';$('d2S').textContent='Copiá este texto para pasar tu lista a otro celular o computadora.';$('d2X').value=JSON.stringify(apps,null,1);$('d2OK').textContent='Copiar';}
   else{$('d2T').textContent='Pegar lista';$('d2S').textContent='Pegá acá el texto que copiaste desde otro dispositivo. Reemplaza la lista actual.';$('d2X').value='';$('d2OK').textContent='Reemplazar lista';}
   $('dlg2').showModal();
 }
 $('bCopy').onclick=()=>openList('copy');
 $('bPaste').onclick=()=>openList('paste');
+$('bACopy').onclick=()=>openList('acopy');
+$('bAPaste').onclick=()=>openList('apaste');
 $('d2C').onclick=()=>$('dlg2').close();
 $('frm2').addEventListener('submit',e=>{
   e.preventDefault();
-  if(mode==='copy'){
+  if(mode==='apaste'){try{const r=JSON.parse($('d2X').value);if(!Array.isArray(r))throw 0;const l=r.map(cEv).filter(Boolean);if(!l.length)throw 0;const ids=new Set(evs.map(x=>x.id));let n=0;l.forEach(x=>{if(!ids.has(x.id)){evs.push(x);n++;}});saveEv();pintaAgenda();$('dlg2').close();toast(n+(n===1?' evento agregado':' eventos agregados'));}catch(err){$('d2M').textContent='Ese texto no es una agenda válida.';}return;}
+  if(mode==='copy'||mode==='acopy'){
     const t=$('d2X').value;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{toast('Lista copiada');$('dlg2').close();}).catch(()=>{$('d2X').select();$('d2M').textContent='No se pudo copiar solo: el texto quedó seleccionado para que lo copies.';});
   }else{
@@ -525,7 +518,20 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function cEv(e){if(!e||!/^\d{4}-\d\d-\d\d$/.test(e.f||'')||!String(e.t||'').trim())return null;const hh=v=>/^\d\d:\d\d$/.test(v||'')?v:'';return {id:String(e.id||('e'+Date.now()+Math.random().toString(36).slice(2,6))),t:String(e.t).trim().slice(0,80),f:e.f,h1:hh(e.h1),h2:hh(e.h2),l:String(e.l||'').slice(0,80),n:String(e.n||'').slice(0,240),c:COLORS.includes(e.c)?e.c:'#22d3ee'};}
 let evs=[];try{const r=JSON.parse(localStorage.getItem(AKEY));if(Array.isArray(r))evs=r.map(cEv).filter(Boolean);}catch(e){}
-function saveEv(){try{localStorage.setItem(AKEY,JSON.stringify(evs));}catch(e){toast('No se pudo guardar la agenda en este navegador');}}
+let agDb=null,agT=null;
+function saveEv(){try{localStorage.setItem(AKEY,JSON.stringify(evs));}catch(e){toast('No se pudo guardar la agenda en este navegador');}
+  if(agDb){clearTimeout(agT);agT=setTimeout(()=>{try{agDb.doc('agenda/main').set({json:JSON.stringify(evs)}).catch(()=>{});}catch(e){}},400);}}
+(async function agInit(){try{
+  if(!window.claude||!claude.use)return;
+  const db=await claude.use('db');if(!db)return;
+  const sn=await db.doc('agenda/main').get();let rem=[];
+  if(sn.exists){try{rem=JSON.parse(sn.data().json)||[];}catch(e){}}
+  const m=new Map();rem.map(cEv).filter(Boolean).forEach(e=>m.set(e.id,e));evs.forEach(e=>m.set(e.id,e));
+  const antes=evs.length;evs=[...m.values()];agDb=db;
+  try{localStorage.setItem(AKEY,JSON.stringify(evs));}catch(e){}
+  db.doc('agenda/main').set({json:JSON.stringify(evs)}).catch(()=>{});
+  if(evs.length!==antes&&typeof pintaAgenda==='function')pintaAgenda();
+}catch(e){}})();
 let calM=new Date();calM=new Date(calM.getFullYear(),calM.getMonth(),1);let selD=ymd(new Date()),ultHoy=selD;
 const ordEv=(a,b)=>(a.h1||'')<(b.h1||'')?-1:(a.h1||'')>(b.h1||'')?1:0;
 function irA(ds){selD=ds;const d=new Date(ds+'T12:00:00');calM=new Date(d.getFullYear(),d.getMonth(),1);pintaAgenda();}
@@ -581,6 +587,66 @@ $('frm3').addEventListener('submit',e=>{e.preventDefault();
   saveEv();$('dlg3').close();toast(evEd?'Evento actualizado':'Evento agendado');irA(f);});
 setInterval(()=>{const h=ymd(new Date());if(h!==ultHoy){if(selD===ultHoy)irA(h);ultHoy=h;}else pintaDia();},60000);
 pintaAgenda();
+/* ---- Asistente IA (solo funciona en la versión alojada en claude.ai) ---- */
+(async()=>{
+  let sample=null;
+  try{if(window.claude&&typeof window.claude.use==='function')sample=await window.claude.use('sample');}catch(e){}
+  if(!sample)return;
+  const B=$('aiB'),P=$('aiP'),L=$('aiL'),T=$('aiT'),F=$('aiF');
+  let hist=[],busy=false;
+  const INSTR='Sos el asistente del tablero "Mis aplicaciones · Freddy" de Freddy El Taller S.R.L. (mantenimiento de flota liviana Toyota en proyectos mineros Veladero y Vicuña, San Juan, Argentina). Respondé en castellano rioplatense, breve y práctico. Podés responder dudas técnicas y de trabajo y ejecutar acciones con tus herramientas: agenda (agregar, listar, eliminar eventos), aplicaciones del tablero (buscar, agregar) y clima. Antes de eliminar algo pedí confirmación al usuario y usá el id exacto de la agenda. No inventes datos de la empresa: si no lo sabés, decilo. Si el usuario pide una fecha relativa (mañana, el viernes), calculala con la fecha de hoy que te paso.';
+  const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/https:\/\/[^\s<)]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>');
+  function bub(c,t){const d=document.createElement('div');d.className='aiM '+c;d.innerHTML=fmt(t);L.appendChild(d);L.scrollTop=L.scrollHeight;return d;}
+  function contexto(){
+    const d=new Date(),h=d.toLocaleString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    const hoy=ymd(d),lim=ymd(new Date(d.getTime()+14*864e5));
+    const ag=evs.filter(e=>e.f>=hoy&&e.f<=lim).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:ordEv(a,b)).map(e=>e.f+(e.h1?' '+e.h1+(e.h2?'-'+e.h2:''):'')+' '+e.t+' [id '+e.id+']').join('\n')||'(sin eventos)';
+    const ap=apps.filter(a=>a.id!=='camveladero').map(a=>a.n+' ('+a.g+')'+(a.u?' '+a.u:'')).join('\n');
+    return INSTR+'\n\nAhora: '+h+' (hora de Argentina). Fecha de hoy: '+hoy+'.\n\nAPLICACIONES DEL TABLERO:\n'+ap+'\n\nAGENDA (próximos 14 días):\n'+ag;
+  }
+  const armar=()=>hist.map((m,i)=>i===0?{role:m.role,content:contexto()+'\n\n---\nMENSAJE DEL USUARIO:\n'+m.content}:m);
+  const S=(d,t)=>({type:'string',description:d||t});
+  const tools=[
+    {name:'agregar_evento',description:'Agrega un evento a la agenda del tablero.',inputSchema:{type:'object',properties:{titulo:{type:'string'},fecha:S('Fecha AAAA-MM-DD'),hora_inicio:S('HH:MM, opcional'),hora_fin:S('HH:MM, opcional'),lugar:{type:'string'},nota:{type:'string'}},required:['titulo','fecha']},
+      execute:async i=>{
+        if(!/^\d{4}-\d\d-\d\d$/.test(i.fecha||''))throw new Error('La fecha tiene que ser AAAA-MM-DD');
+        const o=cEv({id:'',t:i.titulo,f:i.fecha,h1:i.hora_inicio||'',h2:i.hora_fin||'',l:i.lugar||'',n:i.nota||'',c:'#22d3ee'});
+        if(!o)throw new Error('Datos del evento inválidos');
+        evs.push(o);saveEv();pintaAgenda();return {ok:true,id:o.id,fecha:o.f};}},
+    {name:'listar_eventos',description:'Lista eventos de la agenda entre dos fechas (inclusive).',inputSchema:{type:'object',properties:{desde:S('AAAA-MM-DD'),hasta:S('AAAA-MM-DD')},required:['desde','hasta']},
+      execute:async i=>evs.filter(e=>e.f>=i.desde&&e.f<=i.hasta).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:ordEv(a,b)).slice(0,60).map(e=>({id:e.id,fecha:e.f,desde:e.h1,hasta:e.h2,titulo:e.t,lugar:e.l,nota:e.n}))},
+    {name:'eliminar_evento',description:'Elimina un evento de la agenda por su id. Pedí confirmación antes.',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},
+      execute:async i=>{const e=evs.find(x=>x.id===i.id);if(!e)throw new Error('No existe ese evento');evs=evs.filter(x=>x.id!==i.id);saveEv();pintaAgenda();return {ok:true,eliminado:e.t};}},
+    {name:'buscar_apps',description:'Busca aplicaciones del tablero por texto (nombre, descripción o grupo).',inputSchema:{type:'object',properties:{texto:{type:'string'}},required:['texto']},
+      execute:async i=>{const q=String(i.texto||'').toLowerCase();return apps.filter(a=>a.id!=='camveladero'&&(a.n+' '+a.d+' '+a.g).toLowerCase().includes(q)).slice(0,20).map(a=>({nombre:a.n,descripcion:a.d,grupo:a.g,url:a.u||''}));}},
+    {name:'agregar_app',description:'Agrega una aplicación al tablero. La url debe empezar con https://.',inputSchema:{type:'object',properties:{nombre:{type:'string'},url:S('https://...'),descripcion:{type:'string'},grupo:{type:'string'}},required:['nombre','url']},
+      execute:async i=>{if(!okUrl(i.url))throw new Error('La dirección tiene que empezar con https://');const a=clean({n:i.nombre,d:i.descripcion||'',u:i.url,g:i.grupo||'Otras',i:'app',c:COLORS[apps.length%COLORS.length]});apps.push(a);save();render();return {ok:true,nombre:a.n};}},
+    {name:'clima_actual',description:'Devuelve el último clima cargado en el tablero (San Juan, Veladero, Vicuña).',inputSchema:{type:'object',properties:{}},
+      execute:async()=>{let d=null;try{d=JSON.parse(localStorage.getItem(CKEY));}catch(e){}if(!d||!d.r)throw new Error('Todavía no hay clima cargado');const arr=Array.isArray(d.r)?d.r:[d.r];return arr.map((x,i)=>({lugar:LUGARES[i]?LUGARES[i].n:'',temperatura:x.current&&x.current.temperature_2m,sensacion:x.current&&x.current.apparent_temperature,viento_kmh:x.current&&x.current.wind_speed_10m,rafagas_kmh:x.current&&x.current.wind_gusts_10m,cielo:(WMO[x.current&&x.current.weather_code]||['',''])[1]}));}}
+  ];
+  async function enviar(txt){
+    if(busy)return;busy=true;
+    hist.push({role:'user',content:txt});bub('u',txt);
+    const out=bub('a','…');
+    try{
+      const r=await sample(armar(),{tools,cache:false,modelTier:'default',onText:({text})=>{out.innerHTML=fmt(text||'…');L.scrollTop=L.scrollHeight;}});
+      const t=(r&&r.text)||'(sin respuesta)';out.innerHTML=fmt(t);hist.push({role:'assistant',content:t});
+      if(hist.length>20){hist=hist.slice(-20);while(hist.length&&hist[0].role!=='user')hist.shift();}
+    }catch(e){
+      const c=e&&e.code;
+      out.innerHTML=fmt(c==='not_granted'?'No diste permiso para usar el asistente.':c==='rate_limited'?'Se alcanzó el límite de uso. Probá de nuevo en unos minutos.':'No pude responder ahora. '+((e&&e.message)||''));
+      hist.pop();
+    }
+    L.scrollTop=L.scrollHeight;busy=false;
+  }
+  function nueva(){hist=[];L.innerHTML='';bub('a','Hola, soy el asistente del tablero. Preguntame lo que necesites o pedime que agende un evento, busque una app o te diga el clima.');}
+  B.hidden=false;nueva();
+  B.onclick=()=>{P.hidden=!P.hidden;if(!P.hidden)T.focus();};
+  $('aiX').onclick=()=>{P.hidden=true;};
+  $('aiN').onclick=nueva;
+  F.addEventListener('submit',e=>{e.preventDefault();const t=T.value.trim();if(!t||busy)return;T.value='';enviar(t);});
+  T.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();F.requestSubmit();}});
+})();
 if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
