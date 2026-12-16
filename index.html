@@ -300,15 +300,7 @@ const BASE=[
   {id:'flota',n:'Flota Vicuña',d:'Turnos, plan PM, órdenes de trabajo, QR por unidad y dashboard de la flota Vicuña.',u:'https://1974s.github.io/FLOTA-VICUNA/',g:'Proyecto Vicuña',i:'camioneta',c:'#22d3ee'},
   {id:'roster',n:'Roster Personal Vicuña',d:'Calendario de turnos por grupo, novedades, vacaciones y fichas del personal.',u:'https://1974s.github.io/roster-vicuna/',g:'Proyecto Vicuña',i:'calendario',c:'#34d399'},
   {id:'prod',n:'Productividad Vicuña',d:'KPI de los supervisores Manzini, Quiroga y Ares, con informes por turno y por mes.',u:'https://1974s.github.io/PRODUCTIVIDAD---VICU-A/index.html',g:'Proyecto Vicuña',i:'indicador',c:'#fbbf24'},
-  {id:'livvic',n:'Livianos Vicuña v1.0',d:'Gestión de livianos del Proyecto Vicuña: equipos, sectores, turnos y contactos.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\APLICACIONES VICUÑA\\Livianos Vicuna v1.0.html',g:'Proyecto Vicuña',i:'camioneta',c:'#60a5fa'},
-  {id:'dashvic',n:'Dashboard Vicuña Julio 2026',d:'Tablero de control de la flota Vicuña, julio 2026.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Dashboard_Vicuna_Julio2026.html',g:'Proyecto Vicuña',i:'tablero',c:'#a3e635'},
-  {id:'livvel',n:'Livianos Veladero v4.1.4',d:'Gestión de livianos de Mina Veladero: equipos, turnos, contactos e informes.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\Livianos_Veladero_v4.1.4.html',g:'Veladero y flota Toyota',i:'camioneta',c:'#f97316'},
   {id:'daser',n:'DASER Control de Flota MAS',d:'Control de flota MAS compartido por DASER. Se abre con tu sesión de Claude.',u:'https://claude.ai/artifact/JiWuDh5FQeCSmvtNCcPt1X',g:'Veladero y flota Toyota',i:'tablero',c:'#a3e635'},
-  {id:'dashmay',n:'Control de Flota Mayo',d:'Dashboard Freddy de control de flota, mayo 2026.',f:'dashboard-control-flota-mayo.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
-  {id:'dashjun',n:'Control de Flota Junio',d:'Dashboard de control de flota MAS, junio 2026.',f:'dashboard-control-flota-junio.html',g:'Veladero y flota Toyota',i:'tablero',c:'#34d399'},
-  {id:'dashnov',n:'Control de Flota Noviembre',d:'Dashboard de control de flota MAS, noviembre 2026 (presentación).',p:'C:\\Users\\El Taller\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\AJ2PH2AP\\Dashboard_Control_de_Flota_MAS_Noviembre_presentacion.html',g:'Veladero y flota Toyota',i:'tablero',c:'#22d3ee'},
-  {id:'toyota',n:'Tablero Toyota v16',d:'Tablero de control de mantenimiento de la flota Toyota.',p:'C:\\Users\\El Taller\\OneDrive\\Desktop\\DASHBOARD Y TABLERO DE CONTROL\\toyota_tablero_v16 (8).html',g:'Veladero y flota Toyota',i:'indicador',c:'#fb7185'},
-  {id:'coord',n:'Coordinación Contratos',d:'Carpeta compartida 03 Coordinación y Contratos, en el servidor de la oficina.',u:'',p:'\\\\192.168.10.21\\Compartido\\03 Coordinacion y Contratos',g:'Freddy El Taller',i:'documento',c:'#fbbf24'},
   {id:'freddy',n:'Freddy Stock',d:'Control de stock y pedidos de repuestos de Vicuña: stock, pedido sugerido, ingresos y egresos.',u:'https://dasermoon-web.github.io/freddy-stock/',g:'Proyecto Vicuña',i:'herramienta',c:'#cc0000'},
   {id:'escuela',n:'Talleres Escuela',d:'Tablero de gestión de capacitación de los Talleres Escuela Jáchal y Rodeo.',u:'https://capacitacionfreddy.netlify.app/index.html',g:'Freddy El Taller',i:'escuela',c:'#60a5fa'},
   {id:'schvartz',n:'SCHVARTZ',d:'Unidades de la familia: kilómetros, reparaciones, gastos y QR de cada móvil.',u:'https://1974s.github.io/SCHVARTZ/',g:'Personal',i:'familia',c:'#fb7185'}
@@ -444,7 +436,7 @@ $('goS').onclick=()=>{
   try{$('fN').value=okUrl(v)?new URL(v).hostname.replace(/^www\./,''):v.split('\\').filter(Boolean).pop().replace(/\.html?$/i,'');}catch(x){}
   $('fN').select();
 };
-apps=load().filter(a=>a.id!=='camveladero'); save(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
+apps=load().filter(a=>a.id!=='camveladero'&&!(a.p||a.f)); save(); render(); tick(); setInterval(tick,20000); clima(); setInterval(clima,1800000);
 $('q').addEventListener('input',render);
 let borrando=false;
 function modoBorrar(on,quiet){borrando=on;$('wrap').classList.toggle('borrando',on);$('bDel').classList.toggle('on',on);$('bDel').setAttribute('aria-pressed',on);$('bDel').textContent=on?'Listo':'Eliminar';if(on&&!quiet)toast('Tocá la cruz del panel que quieras eliminar');}
