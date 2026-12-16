@@ -590,7 +590,7 @@ pintaAgenda();
 (async()=>{
   let sample=null;
   try{if(window.claude&&typeof window.claude.use==='function')sample=await window.claude.use('sample');}catch(e){}
-  if(!sample)return;
+  if(!sample){if(!VISTA){const b=$('aiB');b.hidden=false;b.title='Se abre en Claude';b.onclick=()=>{window.open('https://claude.ai/artifact/VY56dHppipk8t6ubCWj5jb','_blank','noopener');};}return;}
   const B=$('aiB'),P=$('aiP'),L=$('aiL'),T=$('aiT'),F=$('aiF');
   let hist=[],busy=false;
   const INSTR='Sos el asistente del tablero "Mis aplicaciones · Freddy" de Freddy El Taller S.R.L. (mantenimiento de flota liviana Toyota en proyectos mineros Veladero y Vicuña, San Juan, Argentina). Respondé en castellano rioplatense, breve y práctico. Podés responder dudas técnicas y de trabajo y ejecutar acciones con tus herramientas: agenda (agregar, listar, eliminar eventos), aplicaciones del tablero (buscar, agregar) y clima. Antes de eliminar algo pedí confirmación al usuario y usá el id exacto de la agenda. No inventes datos de la empresa: si no lo sabés, decilo. Si el usuario pide una fecha relativa (mañana, el viernes), calculala con la fecha de hoy que te paso.';
